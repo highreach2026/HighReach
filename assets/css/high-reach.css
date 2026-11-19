@@ -5630,6 +5630,69 @@ body.is-page-transitioning .hr-sticky-scroll-bar {
     text-transform: uppercase !important;
 }
 
+/* Glass Loupe - Fluid horizontal navbar typography magnifier */
+.hr-glass-loupe__content .main-menu__list {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    list-style-type: none !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.hr-glass-loupe__content .main-menu__list > li {
+    display: flex !important;
+    align-items: center !important;
+    position: relative !important;
+    list-style: none !important;
+    list-style-type: none !important;
+    padding-top: 47.5px !important;
+    padding-bottom: 47.5px !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+.hr-glass-loupe__content .main-menu__list > li + li {
+    margin-left: 42px !important;
+}
+
+@media (min-width: 1300px) and (max-width: 1399px) {
+    .hr-glass-loupe__content .main-menu__list > li + li {
+        margin-left: 35px !important;
+    }
+}
+
+.hr-glass-loupe__content .main-menu__list > li > a {
+    display: flex !important;
+    align-items: center !important;
+    position: relative !important;
+    font-family: var(--hr-font-regular, "DM Sans", sans-serif) !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+    text-transform: capitalize !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    border: none !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.hr-glass-loupe__content a {
+    text-decoration: none !important;
+}
+.hr-glass-loupe__content a::before,
+.hr-glass-loupe__content a::after {
+    display: none !important;
+}
+
 /* Completely remove and disable the custom blue dot and circle cursor across the site */
 .custom-cursor__cursor,
 .custom-cursor__cursor-two,

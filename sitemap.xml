@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://highreach.media/</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://highreach.media/assets/images/og-highreach.jpg</image:loc>
+      <image:title>High Reach — 360° Creative, Branding, Digital Marketing, Web &amp; AI Agency in Bengaluru</image:title>
+      <image:caption>High Reach Media — We Make Brands Reach Higher</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://highreach.media/assets/images/logo-light.png</image:loc>
+      <image:title>High Reach Official Brand Logo</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://highreach.media/career</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://highreach.media/assets/images/career/career-hero-bg.jpg</image:loc>
+      <image:title>Careers at High Reach — Creative, Tech &amp; Digital Agency Bengaluru</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://highreach.media/contact</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://highreach.media/assets/images/og-highreach.jpg</image:loc>
+      <image:title>Contact High Reach — RT Nagar, Bengaluru</image:title>
+    </image:image>
+  </url>
+</urlset>

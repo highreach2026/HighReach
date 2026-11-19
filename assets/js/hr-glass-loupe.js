@@ -66,7 +66,7 @@
         '<feMergeNode in="SourceGraphic"/>' +
         '</feMerge>' +
         // Refract the composite through procedural map (zero 404 / network fail dependency)
-        '<feDisplacementMap in="colorFringe" in2="map" scale="5" xChannelSelector="R" yChannelSelector="R"/>' +
+        '<feDisplacementMap id="hrLensDisplace" in="colorFringe" in2="map" scale="5" xChannelSelector="R" yChannelSelector="R"/>' +
         '</filter>';
       document.body.appendChild(svg);
     }
@@ -108,7 +108,7 @@
     function isNavbarActionElement(el) {
       if (!el) return false;
       return !!(el.closest && (
-        el.closest('.main-header__actions, .hr-header-icon-btn, .main-header .hr-hero-icon-btn, .sticky-header .hr-hero-icon-btn, .main-header .hr-hero-action-buttons, .sticky-header .hr-hero-action-buttons') ||
+        el.closest('.hr-header-icon-btn, .main-header .hr-hero-icon-btn, .sticky-header .hr-hero-icon-btn, .main-header .hr-hero-action-buttons, .sticky-header .hr-hero-action-buttons') ||
         (el.closest('.main-header, .sticky-header') && el.closest('a[href^="tel:"], a[href*="wa.me"]'))
       ));
     }
@@ -122,16 +122,59 @@
         if (isNavbarActionElement(elements[ei])) return true;
       }
 
-      var navbarBtns = document.querySelectorAll('.main-header__actions, .hr-header-icon-btn, .main-header .hr-hero-icon-btn, .sticky-header .hr-hero-icon-btn, .main-header a[href^="tel:"], .main-header a[href*="wa.me"], .sticky-header a[href^="tel:"], .sticky-header a[href*="wa.me"]');
+      var navbarBtns = document.querySelectorAll('.main-header .hr-header-icon-btn, .sticky-header .hr-header-icon-btn, .main-header .hr-hero-icon-btn, .sticky-header .hr-hero-icon-btn, .main-header a[href^="tel:"], .main-header a[href*="wa.me"], .sticky-header a[href^="tel:"], .sticky-header a[href*="wa.me"]');
       for (var bi = 0; bi < navbarBtns.length; bi++) {
         var bRect = navbarBtns[bi].getBoundingClientRect();
         if (bRect.width > 0 && bRect.height > 0) {
-          if (x >= bRect.left - 6 && x <= bRect.right + 6 && y >= bRect.top - 6 && y <= bRect.bottom + 6) {
+          if (x >= bRect.left && x <= bRect.right && y >= bRect.top && y <= bRect.bottom) {
             return true;
           }
         }
       }
       return false;
+    }
+
+    // Helper to find the nearest individual navbar nav link <a> (Home, Career, Contact)
+    // Targets per-word elements exactly like "We Make Brands" and the logo — not the whole list container
+    function findNavbarNavLink(clientX, clientY, elements) {
+      // 1. Check elements directly under cursor — prioritize the <a> itself
+      for (var i = 0; i < elements.length; i++) {
+        var el = elements[i];
+        if (!el || el === document.body || el === document.documentElement) continue;
+        if (isNavbarActionElement(el)) continue;
+
+        // Directly on or inside a nav link <a>
+        var navLink = el.closest ? el.closest('.main-menu__list > li > a') : null;
+        if (navLink && navLink.offsetWidth > 0 && navLink.offsetHeight > 0) {
+          return navLink;
+        }
+
+        // On the <li> wrapper — return its direct <a> child
+        var navLi = el.closest ? el.closest('.main-menu__list > li') : null;
+        if (navLi && !isNavbarActionElement(navLi)) {
+          var liLink = navLi.querySelector(':scope > a');
+          if (liLink && liLink.offsetWidth > 0 && liLink.offsetHeight > 0) {
+            return liLink;
+          }
+        }
+      }
+
+      // 2. Proximity check — find the nearest nav <a> within 40px of the cursor
+      var allLinks = document.querySelectorAll('.main-menu__list > li > a');
+      var nearest = null;
+      var nearestDist = Infinity;
+      for (var ni = 0; ni < allLinks.length; ni++) {
+        var link = allLinks[ni];
+        if (link.offsetWidth > 0 && link.offsetHeight > 0) {
+          var lRect = link.getBoundingClientRect();
+          var dist = getDistToRect(clientX, clientY, lRect);
+          if (dist <= 40 && dist < nearestDist) {
+            nearestDist = dist;
+            nearest = link;
+          }
+        }
+      }
+      return nearest;
     }
 
     // Helper functions: explicitly exclude the Home page popup form from the bubble effect (retaining it on Contact page)
@@ -172,6 +215,14 @@
         return null;
       }
       var elements = document.elementsFromPoint ? document.elementsFromPoint(clientX, clientY) : [];
+
+      // Check individual navbar nav links first (Home, Career, Contact — word-level magnification
+      // matching exactly how "We Make Brands" and the logo work)
+      var navLinkTarget = findNavbarNavLink(clientX, clientY, elements);
+      if (navLinkTarget) {
+        return navLinkTarget;
+      }
+
       for (var i = 0; i < elements.length; i++) {
         var el = elements[i];
         if (!el || el === document.body || el === document.documentElement) continue;
@@ -278,11 +329,21 @@
         // Priority 9: Semantic typography tags and prominent text containers
         var textTarget = el.closest('h1, h2, h3, h4, h5, h6, .cr-cta__title, .cr-cta__sub, .sec-title__title, .hero-one__title, .page-header__title, .banner-title, .hr-breadcrumb, .amoxi-breadcrumb, p, a, button, li, .sec-title__tagline, .contact-one__info__title, .contact-one__info__link, .error-404__title, .hr-404__number, .hr-404__title, .hr-404__eyebrow, .hr-404__text, .hr-404__button');
         if (textTarget && textTarget.textContent && textTarget.textContent.trim().length > 0) {
+          // If textTarget is inside navbar header, only allow direct nav links, never navbar containers or li
+          if (textTarget.closest('.main-header, .sticky-header')) {
+            if (textTarget.matches && textTarget.matches('.main-menu__list > li > a')) {
+              return textTarget;
+            }
+            continue;
+          }
           return textTarget;
         }
 
-        // Priority 10: Any leaf text container
+        // Priority 10: Any leaf text container (exclude navbar/header structural containers)
         if (el.textContent && el.textContent.trim().length > 0 && el.offsetHeight > 10 && el.offsetHeight < 350 && el.offsetWidth < 1400) {
+          if (el.closest('.main-header, .sticky-header')) {
+            continue;
+          }
           return el;
         }
       }
@@ -514,6 +575,8 @@
           st.style.setProperty('animation', 'none', 'important');
         }
       }
+
+      // Nav link <a> clones already get text-decoration: none via TEXT_PROPS computed style copy
 
       loupeContent.appendChild(activeClone);
     }
@@ -747,6 +810,22 @@
               currentTarget.parentElement.style.maskImage = maskStr;
               currentTarget.parentElement.style.webkitMaskImage = maskStr;
             }
+          }
+
+
+          // Individual nav link <a> targeting: color is already correctly copied
+          // from getComputedStyle during setTarget — no extra loop needed here.
+
+          // Dynamic displacement scale: prevent small typography (nav links, small text)
+          // from bending under the feDisplacementMap. Scale proportionally to target height.
+          // Large elements (logo, h1) → full 5px warp for visible chromatic fringe.
+          // Small elements (16px nav links) → near-zero warp so letters stay straight.
+          var feDisplace = document.getElementById('hrLensDisplace');
+          if (feDisplace) {
+            var elemH = tRect.height;
+            // Ramp: 0.6 at 20px height → 5 at 100px+ height, clamped
+            var displaceScale = Math.max(0.6, Math.min(5, (elemH - 20) * (4.4 / 80) + 0.6));
+            feDisplace.setAttribute('scale', displaceScale.toFixed(2));
           }
 
           var cloneLeft = radius - relX * activeZoom;

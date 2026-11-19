@@ -1,0 +1,35 @@
+# High Reach Media — Robots Exclusion & Search Crawler Directives
+# https://highreach.media
+
+User-agent: *
+Allow: /
+Disallow: /404
+Disallow: /404.html
+
+# Explicitly welcome major Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Explicitly welcome AI Search & Answer Engines (GEO Optimization)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://highreach.media/sitemap.xml
