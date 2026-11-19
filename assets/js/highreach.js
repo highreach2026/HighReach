@@ -472,11 +472,14 @@
   }
 
   function dynamicCurrentMenuClass(selector) {
-    let FileName = window.location.href.split("/").reverse()[0];
+    let rawPath = (window.location.pathname || "").replace(/\/+$/, "").replace(/\.html$/i, "");
+    let currentRoute = rawPath === "" || rawPath === "/index" ? "/" : rawPath;
 
     selector.find("li").each(function () {
       let anchor = $(this).find("a");
-      if ($(anchor).attr("href") == FileName) {
+      let href = (anchor.attr("href") || "").replace(/\/+$/, "").replace(/\.html$/i, "");
+      let linkRoute = href === "" || href === "index" || href === "/index" || href === "/" ? "/" : (href.startsWith("/") ? href : "/" + href);
+      if (linkRoute === currentRoute) {
         $(this).addClass("current");
       }
     });
@@ -486,8 +489,8 @@
         $(this).addClass("current");
       }
     });
-    // if no file name return
-    if ("" == FileName) {
+    // if homepage return
+    if (currentRoute === "/") {
       selector.find("li").eq(0).addClass("current");
     }
   }
