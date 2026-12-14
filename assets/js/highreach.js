@@ -471,17 +471,30 @@
     });
   }
 
+  function normalizeRoutePath(pathname) {
+    return (pathname || "")
+      .replace(/\/index(\.html)?$/i, "")
+      .replace(/\.html$/i, "")
+      .replace(/\/+$/, "") || "/";
+  }
+
   function dynamicCurrentMenuClass(selector) {
-    let rawPath = (window.location.pathname || "").replace(/\/+$/, "").replace(/\.html$/i, "");
-    let currentRoute = rawPath === "" || rawPath === "/index" ? "/" : rawPath;
+    let currentRoute = normalizeRoutePath(window.location.pathname);
+    let matchedAny = false;
 
     selector.find("li").each(function () {
       let anchor = $(this).find("a");
-      let href = (anchor.attr("href") || "").replace(/\/+$/, "").replace(/\.html$/i, "");
-      let linkRoute = href === "" || href === "index" || href === "/index" || href === "/" ? "/" : (href.startsWith("/") ? href : "/" + href);
-      if (linkRoute === currentRoute) {
-        $(this).addClass("current");
+      let rawHref = anchor.attr("href") || "";
+      if (!rawHref || rawHref.startsWith("#") || /^(mailto:|tel:|javascript:)/i.test(rawHref)) {
+        return;
       }
+      try {
+        let resolvedPath = new URL(rawHref, window.location.href).pathname;
+        if (normalizeRoutePath(resolvedPath) === currentRoute) {
+          $(this).addClass("current");
+          matchedAny = true;
+        }
+      } catch (e) {}
     });
     // if any li has .current elmnt add class
     selector.children("li").each(function () {
@@ -489,8 +502,8 @@
         $(this).addClass("current");
       }
     });
-    // if homepage return
-    if (currentRoute === "/") {
+    // fallback to first item on homepage
+    if (!matchedAny && (currentRoute === "/" || /\/highreach$/i.test(currentRoute))) {
       selector.find("li").eq(0).addClass("current");
     }
   }
