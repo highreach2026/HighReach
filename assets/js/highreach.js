@@ -272,8 +272,8 @@
   }
 
   // Date Picker
-  if ($(".hr-datepicker, .amoxi-datepicker").length) {
-    $(".hr-datepicker, .amoxi-datepicker").each(function () {
+  if ($(".hr-datepicker").length) {
+    $(".hr-datepicker").each(function () {
       $(this).datepicker();
     });
   }
@@ -597,8 +597,8 @@
   }
 
   //accordion
-  if ($(".hr-accordion, .amoxi-accordion").length) {
-    var accordionGrp = $(".hr-accordion, .amoxi-accordion");
+  if ($(".hr-accordion").length) {
+    var accordionGrp = $(".hr-accordion");
     accordionGrp.each(function () {
       var accordionName = $(this).data("grp-name");
       var Self = $(this);
@@ -611,10 +611,10 @@
           .find(".accordion-title")
           .on("click", function () {
             if ($(this).parent().hasClass("active") === false) {
-              $(".hr-accordion." + accordionName + ", .amoxi-accordion." + accordionName)
+              $(".hr-accordion." + accordionName)
                 .find(".accordion")
                 .removeClass("active");
-              $(".hr-accordion." + accordionName + ", .amoxi-accordion." + accordionName)
+              $(".hr-accordion." + accordionName)
                 .find(".accordion")
                 .find(".accordion-content")
                 .slideUp();
@@ -684,7 +684,7 @@
 
   function thmOwlInit() {
     // owl slider
-    let hrowlCarousel = $(".hr-owl__carousel, .amoxi-owl__carousel");
+    let hrowlCarousel = $(".hr-owl__carousel");
     if (hrowlCarousel.length) {
       hrowlCarousel.each(function () {
         let elm = $(this);
@@ -697,7 +697,7 @@
         });
       });
     }
-    let hrowlCarouselNav = $(".hr-owl__carousel--custom-nav, .amoxi-owl__carousel--custom-nav");
+    let hrowlCarouselNav = $(".hr-owl__carousel--custom-nav");
     if (hrowlCarouselNav.length) {
       hrowlCarouselNav.each(function () {
         let elm = $(this);
@@ -714,7 +714,7 @@
         });
       });
     }
-    let hrowlCarouselCustomDots = $(".hr-owl__carousel--custom-dots, .amoxi-owl__carousel--custom-dots");
+    let hrowlCarouselCustomDots = $(".hr-owl__carousel--custom-dots");
     if (hrowlCarouselCustomDots.length) {
       hrowlCarouselCustomDots.each(function () {
         let elm = $(this);
@@ -738,7 +738,7 @@
 
   function hrSwiperInit() {
     // swiper slider
-    let swipers = $(".hr-swiper__carousel, .amoxi-swiper__carousel");
+    let swipers = $(".hr-swiper__carousel");
 
     if (swipers.length) {
       swipers.each(function (index, element) {
@@ -824,7 +824,7 @@
 
   function hrSlickInit() {
     // slick slider
-    let hrslickCarousel = $(".hr-slick__carousel, .amoxi-slick__carousel");
+    let hrslickCarousel = $(".hr-slick__carousel");
     if (hrslickCarousel.length) {
       hrslickCarousel.each(function () {
         let elm = $(this);
@@ -834,7 +834,7 @@
         );
       });
     }
-    let hrslickCarouselCounter = $(".hr-slick__custome-counter, .amoxi-slick__custome-counter");
+    let hrslickCarouselCounter = $(".hr-slick__custome-counter");
     if (hrslickCarouselCounter.length) {
       hrslickCarouselCounter.each(function () {
         let elm = $(this);
@@ -1003,7 +1003,7 @@
   //Strech Column
   function hr_stretch() {
     var i = $(window).width();
-    $(".row .hr-stretch-element-inside-column, .row .amoxi-stretch-element-inside-column").each(function () {
+    $(".row .hr-stretch-element-inside-column").each(function () {
       var $this = $(this),
         row = $this.closest(".row"),
         cols = $this.closest('[class^="col-"]'),

@@ -98,8 +98,8 @@
                 '</div>' +
                 '<div class="hr-otp-timer">Code expires in <span class="hr-otp-countdown">05:00</span></div>' +
                 '<div class="hr-otp-actions">' +
-                '<button type="button" class="amoxi-btn-two hr-otp-verify-btn">' +
-                'CONFIRM &amp; SEND REQUEST <span class="amoxi-btn-two__icon"><i class="fas fa-arrow-right"></i></span>' +
+                '<button type="button" class="hr-btn-two hr-otp-verify-btn">' +
+                'CONFIRM &amp; SEND REQUEST <span class="hr-btn-two__icon"><i class="fas fa-arrow-right"></i></span>' +
                 '</button>' +
                 '<div class="hr-otp-sub-actions">' +
                 '<button type="button" class="hr-otp-sub-link hr-otp-resend-btn" disabled>Resend Code (<span class="hr-otp-cooldown">30</span>s)</button>' +
@@ -487,7 +487,7 @@
                                         'Inquiry Verified &amp; Sent Successfully!' +
                                     '</div>' +
                                     '<div style="color: #d1d4dc; font-size: 14.5px; line-height: 1.6; margin: 0 auto 20px; max-width: 460px;">' +
-                                        'Thank you, <strong style="color: #FFFFFF;">' + escapeHtml(name) + '</strong>. Your email has been authenticated and details delivered safely to <strong style="color: #36C2B0;">' + ADMIN_EMAIL + '</strong>. Our team will review and connect with you within 24 hours.' +
+                                        'Thank you, <strong style="color: #FFFFFF;">' + escapeHtml(name) + '</strong>. Your email has been authenticated and details delivered safely to <strong style="color: #0062F3;">' + ADMIN_EMAIL + '</strong>. Our team will review and connect with you within 24 hours.' +
                                     '</div>' +
                                     '<div style="border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 20px; margin-top: 10px;">' +
                                         '<div style="font-size: 13.5px; color: #E0E0E6; margin-bottom: 14px; font-weight: 500;">' +
@@ -638,9 +638,20 @@
         function openPopup() {
             if (!popup || hasOpened) return;
             hasOpened = true;
-            popup.classList.add("is-active");
-            popup.setAttribute("aria-hidden", "false");
-            document.body.classList.add("hr-popup-open");
+
+            // Refresh Bootstrap Select dropdown before animation starts to avoid frame-1 layout stall
+            if (window.jQuery && window.jQuery.fn && window.jQuery.fn.selectpicker) {
+                var $popupSelect = window.jQuery(popup).find(".selectpicker");
+                if ($popupSelect.length) {
+                    $popupSelect.selectpicker("refresh");
+                }
+            }
+
+            // Compensate scrollbar width so page doesn't jump horizontally when locking scroll
+            var scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+            if (scrollbarWidth > 0) {
+                document.body.style.paddingRight = scrollbarWidth + "px";
+            }
 
             // Pause GSAP ScrollSmoother so page background doesn't scroll beneath the modal
             if (typeof ScrollSmoother !== "undefined" && typeof ScrollSmoother.get === "function") {
@@ -650,28 +661,35 @@
                 }
             }
 
-            // Refresh Bootstrap Select dropdown inside the popup
-            if (window.jQuery && window.jQuery.fn && window.jQuery.fn.selectpicker) {
-                var $popupSelect = window.jQuery(popup).find(".selectpicker");
-                if ($popupSelect.length) {
-                    $popupSelect.selectpicker("refresh");
-                }
-            }
+            document.body.classList.add("hr-popup-open");
+            popup.setAttribute("aria-hidden", "false");
+
+            // Trigger CSS transition on next animation frame for a buttery-smooth entrance
+            window.requestAnimationFrame(function () {
+                window.requestAnimationFrame(function () {
+                    popup.classList.add("is-active");
+                });
+            });
         }
 
         function closePopup() {
             if (!popup) return;
             popup.classList.remove("is-active");
             popup.setAttribute("aria-hidden", "true");
-            document.body.classList.remove("hr-popup-open");
 
-            // Resume GSAP ScrollSmoother
-            if (typeof ScrollSmoother !== "undefined" && typeof ScrollSmoother.get === "function") {
-                var smoother = ScrollSmoother.get();
-                if (smoother && typeof smoother.paused === "function") {
-                    smoother.paused(false);
+            // Wait for fade-out transition before unlocking scroll to prevent background jump during close
+            setTimeout(function () {
+                if (!popup.classList.contains("is-active")) {
+                    document.body.classList.remove("hr-popup-open");
+                    document.body.style.paddingRight = "";
+                    if (typeof ScrollSmoother !== "undefined" && typeof ScrollSmoother.get === "function") {
+                        var smoother = ScrollSmoother.get();
+                        if (smoother && typeof smoother.paused === "function") {
+                            smoother.paused(false);
+                        }
+                    }
                 }
-            }
+            }, 550);
         }
 
         // Trigger after exactly 10 seconds

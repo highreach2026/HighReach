@@ -219,7 +219,7 @@ section:hover .cr-tag::before {
 /* Primary Action Button — Exact Home Page "LET'S REACH HIGHER" Capsule Pill & Circle Shape */
 .cr-btn,
 .hr-btn.cr-btn,
-.amoxi-btn.cr-btn {
+.hr-btn.cr-btn {
     display: inline-flex !important;
     align-items: center !important;
     vertical-align: middle !important;
@@ -238,7 +238,7 @@ section:hover .cr-tag::before {
 }
 
 .cr-btn .hr-btn__text,
-.cr-btn .amoxi-btn__text {
+.cr-btn .hr-btn__text {
     background-color: #0062F3 !important;
     color: #FFFFFF !important;
     font-size: 15px !important;
@@ -255,7 +255,7 @@ section:hover .cr-tag::before {
 }
 
 .cr-btn .hr-btn__icon-box,
-.cr-btn .amoxi-btn__icon-box {
+.cr-btn .hr-btn__icon-box {
     width: 44px !important;
     height: 44px !important;
     border-radius: 50% !important;
@@ -272,7 +272,7 @@ section:hover .cr-tag::before {
 }
 
 .cr-btn .hr-btn__icon,
-.cr-btn .amoxi-btn__icon {
+.cr-btn .hr-btn__icon {
     font-size: 11px !important;
     color: #0062F3 !important;
     display: inline-flex !important;
@@ -286,18 +286,18 @@ section:hover .cr-tag::before {
 }
 
 .cr-btn:hover .hr-btn__text,
-.cr-btn:hover .amoxi-btn__text {
+.cr-btn:hover .hr-btn__text {
     background-color: #0050c7 !important;
     box-shadow: 0 10px 28px rgba(0, 98, 243, 0.5) !important;
 }
 
 .cr-btn:hover .hr-btn__icon-box,
-.cr-btn:hover .amoxi-btn__icon-box {
+.cr-btn:hover .hr-btn__icon-box {
     background-color: #0062F3 !important;
 }
 
 .cr-btn:hover .hr-btn__icon,
-.cr-btn:hover .amoxi-btn__icon {
+.cr-btn:hover .hr-btn__icon {
     color: #FFFFFF !important;
     transform: translateX(4px) !important;
 }
@@ -869,7 +869,7 @@ section:hover .cr-tag::before {
 
     .cr-btn,
     .hr-btn.cr-btn,
-    .amoxi-btn.cr-btn,
+    .hr-btn.cr-btn,
     a.cr-btn,
     a.hr-btn.cr-btn {
         width: 100% !important;
@@ -883,9 +883,9 @@ section:hover .cr-tag::before {
     }
 
     .cr-btn .hr-btn__text,
-    .cr-btn .amoxi-btn__text,
+    .cr-btn .hr-btn__text,
     a.cr-btn .hr-btn__text,
-    a.cr-btn .amoxi-btn__text {
+    a.cr-btn .hr-btn__text {
         flex: 1 1 auto !important;
         width: 100% !important;
         text-align: center !important;
@@ -899,9 +899,9 @@ section:hover .cr-tag::before {
     }
 
     .cr-btn .hr-btn__icon-box,
-    .cr-btn .amoxi-btn__icon-box,
+    .cr-btn .hr-btn__icon-box,
     a.cr-btn .hr-btn__icon-box,
-    a.cr-btn .amoxi-btn__icon-box {
+    a.cr-btn .hr-btn__icon-box {
         width: 44px !important;
         height: 44px !important;
         flex-shrink: 0 !important;

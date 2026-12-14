@@ -223,12 +223,17 @@
         return navLinkTarget;
       }
 
+      // Suppress loupe only when cursor is over form inputs or the Services dropdown area
+      if (elements.length > 0 && elements[0] && elements[0].closest && elements[0].closest('input, textarea, select, .bootstrap-select, .dropdown-menu, .form-one__control')) {
+        return null;
+      }
+
       for (var i = 0; i < elements.length; i++) {
         var el = elements[i];
         if (!el || el === document.body || el === document.documentElement) continue;
 
         // Skip loupe itself, cursors, preloader, videos, form inputs, action buttons, home popup form, and navbar phone/whatsapp icons
-        if (isNavbarActionElement(el) || isHomePopupElement(el) || el.closest('#hrGlassLoupe, .custom-cursor__cursor, .custom-cursor__cursor-two, .preloader, canvas, video, input, textarea, select, .cr-btn, .hr-btn, button, .btn, .main-header__actions, .hr-header-icon-btn, .main-header .hr-hero-icon-btn, .sticky-header .hr-hero-icon-btn, #homeContactPopup, .hr-home-popup, .contact-one--popup')) {
+        if (isNavbarActionElement(el) || isHomePopupElement(el) || el.closest('#hrGlassLoupe, .custom-cursor__cursor, .custom-cursor__cursor-two, .preloader, canvas, video, input, textarea, select, .bootstrap-select, .dropdown-menu, .cr-btn, .hr-btn, button, .btn, .main-header__actions, .hr-header-icon-btn, .main-header .hr-hero-icon-btn, .sticky-header .hr-hero-icon-btn, #homeContactPopup, .hr-home-popup, .contact-one--popup')) {
           continue;
         }
 
@@ -327,7 +332,7 @@
         if (headerContent) return headerContent;
 
         // Priority 9: Semantic typography tags and prominent text containers
-        var textTarget = el.closest('h1, h2, h3, h4, h5, h6, .cr-cta__title, .cr-cta__sub, .sec-title__title, .hero-one__title, .page-header__title, .banner-title, .hr-breadcrumb, .amoxi-breadcrumb, p, a, button, li, .sec-title__tagline, .contact-one__info__title, .contact-one__info__link, .error-404__title, .hr-404__number, .hr-404__title, .hr-404__eyebrow, .hr-404__text, .hr-404__button');
+        var textTarget = el.closest('h1, h2, h3, h4, h5, h6, .cr-cta__title, .cr-cta__sub, .sec-title__title, .hero-one__title, .page-header__title, .banner-title, .hr-breadcrumb, p, a, button, li, .sec-title__tagline, .contact-one__info__title, .contact-one__info__link, .error-404__title, .hr-404__number, .hr-404__title, .hr-404__eyebrow, .hr-404__text, .hr-404__button');
         if (textTarget && textTarget.textContent && textTarget.textContent.trim().length > 0) {
           // If textTarget is inside navbar header, only allow direct nav links, never navbar containers or li
           if (textTarget.closest('.main-header, .sticky-header')) {
@@ -562,7 +567,7 @@
       // High Reach footer title: ensure text inside clone has solid brilliant white stroke and fill,
       // and match SVG font-size and positioning exactly
       var isFooterSvg = (currentTarget.closest && currentTarget.closest('.main-footer__bottom, .is-footer-title, .stroke-text-title')) ||
-                        (currentTarget.classList && (currentTarget.classList.contains('main-footer__bottom__title') || currentTarget.classList.contains('stroke-text-title')));
+        (currentTarget.classList && (currentTarget.classList.contains('main-footer__bottom__title') || currentTarget.classList.contains('stroke-text-title')));
       if (isFooterSvg) {
         var cloneSvgTexts = activeClone.querySelectorAll ? activeClone.querySelectorAll('text') : [];
         for (var sti = 0; sti < cloneSvgTexts.length; sti++) {
@@ -723,9 +728,9 @@
         var shift = 1.6 + Math.min(speed * 0.08, 2.5);
 
         var feYellow = document.getElementById('hrGlitchYellow');
-        var feLime   = document.getElementById('hrGlitchLime');
-        var feCyan   = document.getElementById('hrGlitchCyan');
-        var feBlue   = document.getElementById('hrGlitchBlue');
+        var feLime = document.getElementById('hrGlitchLime');
+        var feCyan = document.getElementById('hrGlitchCyan');
+        var feBlue = document.getElementById('hrGlitchBlue');
 
         if (feYellow) {
           feYellow.setAttribute('dx', (-shift).toFixed(2));

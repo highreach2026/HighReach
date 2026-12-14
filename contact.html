@@ -138,7 +138,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
     <!-- Preload Critical Icon Fonts for Instant Display without Buffering -->
-    <link rel="preload" href="assets/vendors/amoxi-icons/fonts/icomoonc8cc.woff?iin0t" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/vendors/highreach-icons/fonts/icomoonc8cc.woff?iin0t" as="font" type="font/woff" crossorigin>
     <link rel="preload" href="assets/vendors/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/vendors/fontawesome/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -149,15 +149,15 @@
     <link rel="stylesheet" href="assets/vendors/jquery-ui/jquery-ui.css" />
     <link rel="stylesheet" href="assets/vendors/jarallax/jarallax.css" />
     <link rel="stylesheet" href="assets/vendors/jquery-magnific-popup/jquery.magnific-popup.css" />
-    <link rel="stylesheet" href="assets/vendors/amoxi-icons/style.css" />
+    <link rel="stylesheet" href="assets/vendors/highreach-icons/style.css" />
     <link rel="stylesheet" href="assets/vendors/slick/slick.css">
     <link rel="stylesheet" href="assets/vendors/owl-carousel/css/owl.carousel.min.css" />
     <link rel="stylesheet" href="assets/vendors/owl-carousel/css/owl.theme.default.min.css" />
     <link rel="stylesheet" href="assets/vendors/swiper/css/swiper-bundle.min.css" />
 
     <!-- template styles -->
-    <link rel="stylesheet" href="assets/css/amoxi.css?v=12.0" />
-    <link rel="stylesheet" href="assets/css/high-reach.css?v=23.0" />
+    <link rel="stylesheet" href="assets/css/highreach.css?v=1.0" />
+    <link rel="stylesheet" href="assets/css/high-reach.css?v=26.0" />
     <!-- High Reach Footer Stylesheet -->
     <link rel="stylesheet" href="assets/css/highreach-footer.css?v=19.0" />
     <link rel="stylesheet" href="assets/css/whatsapp-widget.css?v=12.0" />
@@ -248,11 +248,11 @@
                     <div class="container">
                         <div class="page-header__content" id="hrHeaderContent">
                             <h1 class="page-header__title">Contact Us</h1>
-                            <ul class="amoxi-breadcrumb list-unstyled">
+                            <ul class="hr-breadcrumb list-unstyled">
                                 <li><a href="/">Home</a></li>
                                 <li><a href="/career">Career</a></li>
                                 <li><span>Contact</span></li>
-                            </ul><!-- /.amoxi-breadcrumb -->
+                            </ul><!-- /.hr-breadcrumb -->
                         </div><!-- /.page-header__content -->
                     </div><!-- /.container -->
                     <img decoding="async" loading="lazy" src="assets/images/shapes/page-header-shape-1-1.png" alt="" aria-hidden="true" class="page-header__shape-1" width="259" height="259">
@@ -371,9 +371,9 @@
                                                 <textarea name="message" id="contactMessage" placeholder="Your Comments / Project Brief *" required></textarea>
                                             </div><!-- /.form-one__control -->
                                             <div class="form-one__control form-one__control--full">
-                                                <button type="submit" class="amoxi-btn-two" id="contactSubmitBtn">
-                                                    SEND REQUEST <span class="amoxi-btn-two__icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-                                                </button><!-- /.amoxi-btn-two -->
+                                                <button type="submit" class="hr-btn-two" id="contactSubmitBtn">
+                                                    SEND REQUEST <span class="hr-btn-two__icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                                                </button><!-- /.hr-btn-two -->
                                             </div><!-- /.form-one__control -->
                                         </div><!-- /.form-one__group -->
                                     </form><!-- /.form-one -->
@@ -589,12 +589,12 @@
     <div class="hr-sticky-scroll-bar" id="hrStickyScrollBar" aria-label="Quick Contact Bar">
         <div class="hr-sticky-scroll-bar__inner">
             <!-- CTA Button -->
-            <a href="/contact" class="amoxi-btn hr-sticky-cta-btn">
-                <span class="amoxi-btn__text">LET'S REACH HIGHER</span>
-                <span class="amoxi-btn__icon-box">
-                    <span class="amoxi-btn__icon"><span><i class="icon-arrow-right-2"></i></span></span>
+            <a href="/contact" class="hr-btn hr-sticky-cta-btn">
+                <span class="hr-btn__text">LET'S REACH HIGHER</span>
+                <span class="hr-btn__icon-box">
+                    <span class="hr-btn__icon"><span><i class="icon-arrow-right-2"></i></span></span>
                 </span>
-            </a><!-- /.amoxi-btn -->
+            </a><!-- /.hr-btn -->
 
             <!-- Direct Contact Icons -->
             <div class="hr-sticky-action-buttons">
@@ -661,7 +661,7 @@
     <script src="assets/vendors/gsap/ScrollSmoother.min.js"></script>
     <script src="assets/vendors/gsap/ScrollToPlugin.min.js"></script>
     <script src="assets/vendors/gsap/CustomEase.min.js"></script>
-    <script src="assets/vendors/gsap/amoxi-gsap.js?v=12.0"></script>
+    <script src="assets/vendors/gsap/highreach-gsap.js?v=12.0"></script>
 
     <!-- template js -->
     <script src="assets/js/highreach.js?v=1.0"></script>
@@ -805,7 +805,7 @@
             if (!bar) return;
 
             function isMobile() {
-                return window.innerWidth < 768;
+                return window.innerWidth < 992;
             }
 
             function updateBar() {
