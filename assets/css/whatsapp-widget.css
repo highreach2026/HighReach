@@ -25,17 +25,22 @@
     box-sizing: border-box;
 }
 
-/* Back-to-top button: adjusted to device width without overflowing */
+/* Back-to-top button: adjusted for "BACK TO TOP" without clipping or overflowing */
 .scroll-to-top {
     z-index: 9996 !important;
-    right: -12px !important;
+    right: -26px !important;
+    white-space: nowrap !important;
     transform: rotate(-90deg) !important;
     transform-origin: center center !important;
 }
 
+.scroll-to-top .scroll-to-top__text {
+    white-space: nowrap !important;
+}
+
 .scroll-to-top.show {
-    bottom: 50px !important;
-    right: -12px !important;
+    bottom: 72px !important;
+    right: -26px !important;
 }
 
 /* ---------------------------------------------------------
